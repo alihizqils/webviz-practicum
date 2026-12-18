@@ -106,7 +106,19 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { title: { display: true, text: 'Penjualan Produk per Kategori' } }
+        plugins: {
+          title: { display: true, text: 'Penjualan Produk per Kategori' },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const total = context.dataset.data.reduce((sum, value) => sum + value, 0);
+                const amount = context.raw;
+                const percentage = (amount / total * 100).toFixed(1);
+                return `${context.label}: ${amount} (${percentage}%)`;
+              }
+            }
+          }
+        }
       }
     });
   </script>
